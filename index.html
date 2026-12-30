@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 John Beimfohr. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why we have seasons — 60-second explainer</title>
+<style>
+  :root { --bg:#0e1a2b; --ink:#f4f7fb; --card:#17304d; --line:#2c4d73; --sun:#f2c14e; --earth:#4f8fd6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  header, main { width: min(1080px, calc(100% - 28px)); margin: 0 auto; }
+  header { padding: 22px 0 8px; }
+  h1 { margin:0; font-size: clamp(1.7rem, 4vw, 2.6rem); }
+  .stage { display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 14px; }
+  .panel { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 14px; }
+  canvas { width:100%; height: auto; background:#0b1626; border-radius: 12px; display:block; }
+  .caption { min-height: 4.2em; font-size: 1.15rem; margin: 10px 0; }
+  button { border:0; background: var(--sun); color:#1a1404; font-weight:700; border-radius: 10px; padding: 9px 12px; cursor:pointer; }
+  button.ghost { background: transparent; color: var(--ink); border:1px solid var(--line); }
+  table { width:100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { border-bottom:1px solid var(--line); text-align:left; padding: 6px; vertical-align: top; }
+  pre { white-space: pre-wrap; background:#10243a; padding: 12px; border-radius: 10px; }
+  nav { display:flex; gap:8px; flex-wrap:wrap; margin: 10px 0; }
+  nav button { background:#17304d; color: var(--ink); border:1px solid var(--line); }
+  nav button.on { background: var(--sun); color:#1a1404; }
+  section.block { display:none; }
+  section.block.on { display:block; }
+  @media (max-width: 860px) { .stage { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Why we have seasons</h1>
+    <p>Hard idea: seasons. Core idea: Earth has seasons because its axis is tilted, so each hemisphere gets more direct sunlight for part of the year. For middle-school viewers. After watching, a viewer should be able to say that tilt, not distance from the Sun, causes seasons.</p>
+    <nav id="nav">
+      <button class="on" data-tab="play" type="button">Play</button>
+      <button data-tab="board" type="button">Storyboard</button>
+      <button data-tab="text" type="button">Text companion</button>
+      <button data-tab="assist" type="button">Assistant</button>
+    </nav>
+  </header>
+  <main>
+    <section id="play" class="block on">
+      <div class="stage">
+        <div class="panel">
+          <canvas id="c" width="900" height="520" aria-label="Animated diagram of Earth tilting toward or away from the Sun"></canvas>
+          <p class="caption" id="caption">Press play. The captions carry the narration, so the explainer works with the sound off.</p>
+          <div>
+            <button id="playBtn" type="button">Play 60-second explainer</button>
+            <button id="pauseBtn" class="ghost" type="button">Pause</button>
+            <button id="resetBtn" class="ghost" type="button">Reset</button>
+          </div>
+          <p id="clock">0:00 / 1:00</p>
+        </div>
+        <div class="panel">
+          <h2>Script, 135 words</h2>
+          <p id="script">Many people think summer comes because Earth moves closer to the Sun. That idea is wrong. Earth is actually a little closer to the Sun in January, when the north is in winter. Seasons come from Earth’s tilt. The axis leans about 23.5 degrees. When the Northern Hemisphere leans toward the Sun, sunlight hits more directly and days last longer. That is northern summer. At the same time, the Southern Hemisphere leans away, so it is winter there. Six months later, the lean flips. A lamp and a tilted ball can help: the side leaning toward the lamp gets a stronger beam. The lamp picture stops being true for distance, because seasons are not caused by Earth moving nearer or farther. Seasons happen because of Earth’s tilt, not because Earth is closer to the Sun.</p>
+          <p>Misconception named and corrected: summer is not caused by Earth being closer to the Sun.</p>
+        </div>
+      </div>
+    </section>
+    <section id="board" class="block panel">
+      <h2>Storyboard</h2>
+      <table>
+        <thead><tr><th>Beat</th><th>Seconds</th><th>Narration job</th><th>Visual job</th><th>On-screen text</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>0–10</td><td>Name the wrong idea.</td><td>Show Earth sliding closer to a Sun, then a red X.</td><td>Closer to the Sun?</td></tr>
+          <tr><td>2</td><td>10–20</td><td>Correct it with January.</td><td>Label January beside Earth near the Sun, north marked winter.</td><td>January: closer, north winter</td></tr>
+          <tr><td>3</td><td>20–34</td><td>Introduce the tilt.</td><td>Draw the axis at a lean and a 23.5° mark.</td><td>Tilt about 23.5°</td></tr>
+          <tr><td>4</td><td>34–48</td><td>Show opposite seasons.</td><td>Light the hemisphere leaning toward the Sun; dim the other.</td><td>Toward: summer. Away: winter.</td></tr>
+          <tr><td>5</td><td>48–60</td><td>Give the analogy and its limit, then the core idea.</td><td>Lamp and tilted ball, then a caption that distance is not the cause.</td><td>Tilt, not distance</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section id="text" class="block panel">
+      <h2>Text companion</h2>
+      <p>This page is the text companion. A learner can read the full narration above and the storyboard without playing the animation.</p>
+      <h3>Essential visual information</h3>
+      <ul>
+        <li>The Sun stays on the left. Earth stays on the right. Earth does not slide closer to make summer.</li>
+        <li>A red X marks the “closer means summer” idea as wrong.</li>
+        <li>In the January beat, Earth sits a little nearer the Sun while the north is labeled winter.</li>
+        <li>A line through Earth shows the axis leaning. The label says about 23.5 degrees.</li>
+        <li>When the north leans toward the Sun, the north is bright and labeled summer, and the south is dim and labeled winter. Later the lean flips.</li>
+        <li>The last beat shows a lamp and a tilted ball, then states that the comparison does not mean distance causes seasons.</li>
+      </ul>
+      <h3>Narration</h3>
+      <p>Many people think summer comes because Earth moves closer to the Sun. That idea is wrong. Earth is actually a little closer to the Sun in January, when the north is in winter. Seasons come from Earth’s tilt. The axis leans about 23.5 degrees. When the Northern Hemisphere leans toward the Sun, sunlight hits more directly and days last longer. That is northern summer. At the same time, the Southern Hemisphere leans away, so it is winter there. Six months later, the lean flips. A lamp and a tilted ball can help: the side leaning toward the lamp gets a stronger beam. The lamp picture stops being true for distance, because seasons are not caused by Earth moving nearer or farther. Seasons happen because of Earth’s tilt, not because Earth is closer to the Sun.</p>
+    </section>
+    <section id="assist" class="block panel">
+      <h2>Reusable assistant instructions</h2>
+      <pre>You help me plan a 60-second explainer for one hard idea. Use only invented, public, or de-identified material.
+
+Stage 1: Ask for the audience, the idea, what a viewer should explain afterward, the common misconception, and where it will be used. Write the core idea in one sentence. If the idea is too big, suggest a narrower one. Wait.
+
+Stage 2: Propose five or six beats that fit about 120–150 spoken words. For each beat, give seconds, the one thing it says, and its visual job. Include one analogy and say where it stops being true. Flag unsupported facts with [VERIFY]. Wait.
+
+Stage 3: Write the narration with a running word count, then a storyboard with beat, seconds, narration, visual description, short on-screen text, and a description for someone who cannot see the picture. Name and correct the misconception. Add a text companion with the narration and the essential visual information.
+
+Do not invent student names, voices, or facts.</pre>
+    </section>
+  </main>
+<script>
+(function () {
+  const beats = [
+    { t: 0, text: "Many people think summer comes because Earth moves closer to the Sun. That idea is wrong." },
+    { t: 10, text: "Earth is actually a little closer to the Sun in January, when the north is in winter." },
+    { t: 20, text: "Seasons come from Earth’s tilt. The axis leans about 23.5 degrees." },
+    { t: 34, text: "When the north leans toward the Sun, it is northern summer and southern winter. Six months later, the lean flips." },
+    { t: 48, text: "A lamp and a tilted ball can help, but only for the beam. Seasons happen because of tilt, not distance." }
+  ];
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const caption = document.getElementById("caption");
+  const clock = document.getElementById("clock");
+  let start = null, pausedAt = 0, running = false, raf = 0;
+
+  function elapsed() {
+    if (!running) return pausedAt;
+    return pausedAt + (performance.now() - start) / 1000;
+  }
+
+  function draw(sec) {
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#0b1626";
+    ctx.fillRect(0, 0, w, h);
+    const sunX = 150, sunY = 250;
+    ctx.fillStyle = "#f2c14e";
+    ctx.beginPath(); ctx.arc(sunX, sunY, 54, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f4f7fb";
+    ctx.font = "22px sans-serif";
+    ctx.fillText("Sun", sunX - 18, sunY + 90);
+
+    let earthX = 620;
+    if (sec < 10) earthX = 620 - Math.min(sec, 8) * 12;
+    if (sec >= 10 && sec < 20) earthX = 500;
+    const earthY = 250;
+    const tilt = (sec >= 20) ? -0.41 : 0;
+    const northSummer = sec < 48 || sec >= 56 ? (sec >= 34 && sec < 48) : false;
+    const flip = sec >= 42 && sec < 48;
+
+    ctx.save();
+    ctx.translate(earthX, earthY);
+    ctx.rotate(flip ? 0.41 : tilt);
+    ctx.fillStyle = "#4f8fd6";
+    ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI * 2); ctx.fill();
+    if (sec >= 34) {
+      ctx.fillStyle = northSummer || (sec >= 48 && sec < 56) ? "rgba(242,193,78,0.45)" : "rgba(10,20,40,0.35)";
+      ctx.beginPath(); ctx.arc(0, 0, 70, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = northSummer || (sec >= 48 && sec < 56) ? "rgba(10,20,40,0.35)" : "rgba(242,193,78,0.45)";
+      ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI); ctx.fill();
+    }
+    ctx.strokeStyle = "#f4f7fb";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, -100); ctx.lineTo(0, 100); ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = "#f4f7fb";
+    ctx.font = "20px sans-serif";
+    if (sec < 10) {
+      ctx.fillText("Closer to the Sun?", 430, 80);
+      ctx.strokeStyle = "#e25b4a"; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.moveTo(700, 70); ctx.lineTo(760, 130); ctx.moveTo(760, 70); ctx.lineTo(700, 130); ctx.stroke();
+    } else if (sec < 20) {
+      ctx.fillText("January: a little closer", 400, 70);
+      ctx.fillText("North: winter", 560, 400);
+    } else if (sec < 34) {
+      ctx.fillText("Tilt about 23.5°", 470, 70);
+    } else if (sec < 48) {
+      ctx.fillText(flip ? "Lean flips" : "Toward: summer. Away: winter.", 400, 70);
+      ctx.fillText("North", earthX - 20, 120);
+      ctx.fillText("South", earthX - 22, 400);
+    } else {
+      ctx.fillStyle = "#f2c14e";
+      ctx.fillRect(80, 400, 28, 50);
+      ctx.fillStyle = "#f4f7fb";
+      ctx.fillText("Lamp picture: stronger beam on the leaning side", 130, 435);
+      ctx.fillText("Tilt, not distance", 470, 70);
+    }
+  }
+
+  function tick() {
+    const sec = Math.min(60, elapsed());
+    const beat = [...beats].reverse().find(b => sec >= b.t) || beats[0];
+    caption.textContent = beat.text;
+    const s = Math.floor(sec);
+    clock.textContent = "0:" + String(s).padStart(2, "0") + " / 1:00";
+    draw(sec);
+    if (sec >= 60) { running = false; pausedAt = 60; caption.textContent = "Seasons happen because of Earth’s tilt, not because Earth is closer to the Sun."; return; }
+    if (running) raf = requestAnimationFrame(tick);
+  }
+
+  document.getElementById("playBtn").onclick = () => {
+    if (pausedAt >= 60) pausedAt = 0;
+    running = true; start = performance.now(); tick();
+  };
+  document.getElementById("pauseBtn").onclick = () => {
+    if (!running) return;
+    pausedAt = elapsed(); running = false; cancelAnimationFrame(raf);
+  };
+  document.getElementById("resetBtn").onclick = () => {
+    running = false; pausedAt = 0; cancelAnimationFrame(raf);
+    caption.textContent = "Press play. The captions carry the narration, so the explainer works with the sound off.";
+    clock.textContent = "0:00 / 1:00";
+    draw(0);
+  };
+  draw(0);
+
+  document.getElementById("nav").onclick = (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b === btn));
+    document.querySelectorAll("main section").forEach(s => s.classList.toggle("on", s.id === btn.dataset.tab));
+  };
+
+  window.SeasonExplainer = { wordCount: 135 };
+})();
+</script>
+</body>
+</html>
